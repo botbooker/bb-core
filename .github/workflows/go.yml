@@ -45,7 +45,7 @@ jobs:
             ${{ runner.os }}-gobin-
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           # Версия зафиксирована и совпадает с tools.mk: без неё экшен ставит latest.
           version: v2.15.0
@@ -68,7 +68,7 @@ jobs:
 
       - name: Upload SARIF file
         if: always()
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: results.sarif
 
@@ -143,7 +143,7 @@ jobs:
         run: GO_TEST_ARGS='-failfast -shuffle=off' make coverage
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           flags: "${{ matrix.os }}:go-${{ matrix.go }},go-${{ matrix.go }}"
           token: ${{ secrets.CODECOV_TOKEN }}
